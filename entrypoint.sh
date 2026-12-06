@@ -1,9 +1,26 @@
 #!/bin/sh
+set -e
 
 #
 # Environment Variables:
 #   PERMITTED_GITHUB_USERNAMES - List of github usernames that can use this host
 #
+
+initialize_host_key() {
+  local host_key=/etc/ssh/ssh_host_rsa_key
+
+  if [ -f "$host_key" ]; then
+    return
+  fi
+
+  (
+    umask 077
+    staging=$(mktemp -d /etc/ssh/.bastion-host-key.XXXXXX)
+    trap 'rm -rf "$staging"' EXIT
+    ssh-keygen -q -t rsa -b 4096 -N '' -f "$staging/host_key"
+    mv -f "$staging/host_key" "$host_key"
+  )
+}
 
 # keep in a function to avoid polluting the global namespace with variables
 # that contain sensitive data
@@ -37,6 +54,7 @@ $KEYS
 
 echo "Initializing SSH keys..."
 
+initialize_host_key
 pull_ssh_keys_from_github_and_write_to_authorized_keys
 
 echo "Ready to serve incoming SSH connections."

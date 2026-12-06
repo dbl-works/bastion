@@ -1,15 +1,18 @@
 PasswordAuthentication no
+KbdInteractiveAuthentication no
 PermitEmptyPasswords no
+PermitRootLogin prohibit-password
 
-PubkeyAcceptedKeyTypes +ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,ssh-rsa
-HostkeyAlgorithms +ssh-rsa
-KexAlgorithms mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKeyAlgorithms rsa-sha2-512,rsa-sha2-256
+PubkeyAcceptedAlgorithms rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+RequiredRSASize 4096
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,diffie-hellman-group18-sha512,diffie-hellman-group16-sha512
 
 ClientAliveInterval 30
 ClientAliveCountMax 3
 
-Match User root
-  AllowTcpForwarding yes
-  X11Forwarding no
-  AllowAgentForwarding no
-  ForceCommand /bin/sleep infinity
+AllowTcpForwarding yes
+X11Forwarding no
+AllowAgentForwarding no
+MaxSessions 0

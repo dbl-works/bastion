@@ -55,7 +55,7 @@ then
   # build Docker image for linux/amd64
   echo ""
   echo "Building docker image dblworks/bastion:$newTag ..."
-  docker build -t "dblworks/bastion:$newTag" . --platform linux/amd64
+  docker build --pull --no-cache --platform linux/amd64 -t "dblworks/bastion:$newTag" .
 
   # push Docker image
   echo ""
