@@ -1,2 +1,4 @@
-*.json
-deploy
+*
+!Dockerfile
+!entrypoint.sh
+!sshd_config
