@@ -7,7 +7,7 @@ HostKey /etc/ssh/ssh_host_rsa_key
 HostKeyAlgorithms rsa-sha2-512,rsa-sha2-256
 PubkeyAcceptedAlgorithms rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
 RequiredRSASize 4096
-KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,diffie-hellman-group18-sha512,diffie-hellman-group16-sha512
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384
 
 ClientAliveInterval 30
 ClientAliveCountMax 3
